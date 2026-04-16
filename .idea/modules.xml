@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/BankReconciliationTracker.iml" filepath="$PROJECT_DIR$/.idea/BankReconciliationTracker.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/WisReportingTool.iml" filepath="$PROJECT_DIR$/.idea/WisReportingTool.iml" />
     </modules>
   </component>
 </project>

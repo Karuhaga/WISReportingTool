@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 
 {% block title %}
-    All Submitted Activity Requests
+    Personal Identification Information
 {% endblock %}
 
 {% block page_title %}
-    <div data-page-title>All Submitted Activity Requests</div>
+    <div data-page-title>{{ project_display }}</div>
 {% endblock %}
 
 
@@ -13,7 +13,7 @@
 
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-           <span>All Submitted Activity Requests</span>
+           <span>Personal Identification Information</span>
             <div class="d-flex align-items-center flex-wrap gap-2 py-2">
                 <div class="input-group input-group-sm" style="max-width: 200px;">
                     <span class="input-group-text text-muted"
@@ -39,35 +39,33 @@
 
         <div class="card">
             <div class="card-body">
-                <table id="savedActivityRequestsTable" class="table table-striped table-bordered table-hover paginated">
+                <table id="papsTable" class="table table-striped table-bordered table-hover paginated">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Requester</th>
-                            <th>Project Code</th>
-                            <th>Project Name</th>
-                            <th>Subject</th>
-                            <th>Last Modified</th>
-                            <th>Status</th>
-                            <th>Approvals</th>
+                            <th>HHID</th>
+                            <th>PAP UID</th>
+                            <th>PAP NAME</th>
+                            <th>DISTRICT</th>
+                            <th>PLOT REFERENCE</th>
+                            <th>REPORT</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        {% for activity_request_detail in activity_request_details %}
+                        {% for pap_detail in pap_details %}
                         <tr>
                             <td>{{ loop.index }}</td>
-                            <td>{{ activity_request_detail.name }}</td>
-                            <td>{{ activity_request_detail.project_code }}</td>
-                            <td>{{ activity_request_detail.project_name }}</td>
-                            <td>{{ activity_request_detail.subject }}</td>
-                            <td>{{ activity_request_detail.last_modified.strftime('%Y-%m-%d %I:%M %p') }}</td>
-                            <td>{{ activity_request_detail.status }}</td>
+                            <td>{{ pap_detail.hhid }}</td>
+                            <td>{{ pap_detail.pap_uid }}</td>
+                            <td>{{ pap_detail.pap_name }}</td>
+                            <td>{{ pap_detail.pap_district }}</td>
+                            <td>{{ pap_detail.create_date.strftime('%Y-%m-%d %I:%M %p') }}</td>
                             <td class="text-center" data-orderable="false" data-ordering="false">
-                                <button class="btn btn-sm btn-outline-custom view-request-btn"
+                                <button class="btn btn-sm btn-outline-custom view-personal-identification-report-btn"
                                         type="button"
-                                        data-activity-request-id="{{ activity_request_detail.id }}">
-                                            <i class="fa-solid fa-circle-check"></i>
+                                        data-pap-hhid="{{ pap_detail.hhid }}">
+                                            <i class="fa-solid fa-file-lines"></i>
                                 </button>
                             </td>
                         </tr>
@@ -79,7 +77,6 @@
     </div>
 
 <script>
-    window.workFlowId = 1;
 
     function showFlashMessage(message, type) {
         let title = "Notification"; // Default title
@@ -122,10 +119,10 @@
             }
             return false;
         });
-        // Calculate default date range (last 30 days)
+        // Calculate default date range (last 1 year)
         let now = new Date();
-        let thirtyDaysAgo = new Date();
-        thirtyDaysAgo.setDate(now.getDate() - 30);
+        let oneYearAgo = new Date();
+        oneYearAgo.setFullYear(now.getFullYear() - 1);
 
         // Format dates for Flatpickr input (Y-m-d H:i)
         function formatDate(date) {
@@ -136,7 +133,7 @@
                 String(date.getMinutes()).padStart(2, '0');
         }
 
-        $("#minDate").val(formatDate(thirtyDaysAgo));
+        $("#minDate").val(formatDate(oneYearAgo));
         $("#maxDate").val(formatDate(now));
 
         // Initialize Flatpickr
@@ -153,7 +150,7 @@
             allowInput: true
         });
 
-        const table = $('#savedActivityRequestsTable').DataTable({
+        const table = $('#papsTable').DataTable({
             paging: true,
             searching: true,
             ordering: true,
@@ -313,30 +310,61 @@
         });
 
         // Calling the activity_request_file_details_modal.html
-        $(document).off("click", ".view-request-btn").on("click", ".view-request-btn", function() {
-            let row = $(this).closest("tr");
+        $(document).on("click", ".view-personal-identification-report-btn", function() {
 
-            let activityRequestId = $(this).data("activity-request-id");
-            let requester = {{ (" ".join([current_user.fname, current_user.mname, current_user.sname] | select("string") | list)) | tojson }};
-            let projectCode = row.find("td:nth-child(2)").text().trim();
-            let projectName = row.find("td:nth-child(3)").text().trim();
-            let lastModified = row.find("td:nth-child(5)").text().trim();
-            let approveAs = row.find("td:nth-child(8)").text().trim();
+            let pap_hhid = $(this).data("pap-hhid");
 
-            // Populate the modal fields
-            $("#viewRequester").text(requester);
-            $("#viewProjectCode").text(projectCode);
-            $("#viewProjectName").text(projectName);
-            $("#viewApproveAs").text(approveAs);
-            $("#viewLastModified").text(lastModified);
+            $.ajax({
+                url: `/get-pap-identification-information/${pap_hhid}`,
+                type: "GET",
+                success: function (data) {
 
-            // Fetch workflow details
-            loadActivityRequestApprovalWorkflow(activityRequestId, window.workFlowId);
+                    if (!data || data.length === 0) {
+                        alert("No PAP identification information found.");
+                        return;
+                    }
 
-            // Show the modal after data is populated
-            $("#viewRequestModal").modal("show");
+                    let pap = data[0];
+
+                    $("#rptPapIdInfoName").text(pap.pap_name);
+                    $("#rptPapIdInfoPlotRef").text(pap.plot_reference);
+                    $("#rptPapIdInfoResidenceStatus").text(pap.pap_residence_status);
+                    $("#rptPapIdInfoSex").text(pap.pap_sex);
+
+                    //PAP Date of Birth
+                    let dob = pap.pap_dob ? new Date(pap.pap_dob).toLocaleDateString('en-GB', {day: '2-digit', month: 'short', year: 'numeric'}) : '';
+                    $("#rptPapIdInfoDOB").text(dob);
+
+                    $("#rptPapIdInfoVillage").text(pap.pap_village);
+                    $("#rptPapIdInfoReligion").text(pap.pap_religion);
+                    $("#rptPapIdInfoTribe").text(pap.pap_tribe);
+                    $("#rptPapIdInfoOccupation").text(pap.pap_occupation);
+                    $("#rptPapIdInfoMaritalStatus").text(pap.pap_marital_status);
+
+                    // ✅ Set photo
+                    if (pap.pap_photo) {
+                        $("#rptPapPhoto").attr("src", "data:image/jpeg;base64," + pap.pap_photo);
+                    } else {
+                        $("#rptPapPhoto").attr("src", "/static/images/default-avatar.png");
+                    }
+
+                    $("#rptPapIdInfoLocationDistrict").text(pap.pap_district);
+                    $("#rptPapIdInfoLocationCounty").text(pap.pap_county);
+                    $("#rptPapIdInfoLocationSubCounty").text(pap.pap_sub_county);
+                    $("#rptPapIdInfoLocationParish").text(pap.pap_parish);
+                    $("#rptPapIdInfoLocationVillage").text(pap.pap_village)
+
+                    $("#rptPapIdInfoSignOffName").text(pap.pap_name);
+                    $("#rptPapIdInfoSignOffDeclarationName").text(pap.pap_name);
+                    $("#rptPapIdInfoSignOffDeclaration2Name").text(pap.pap_name);
+
+                    $("#papIdentificationInfoModal").modal("show");
+                },
+                error: function () {
+                    alert("Failed to load PAP identification information.");
+                }
+            });
         });
-
     });
 
 </script>

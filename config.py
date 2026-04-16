@@ -1,7 +1,7 @@
 
 DATABASE_CONFIG = {
-    'SERVER': 'DELTA-PC\\SQLEXPRESS',  # Replace with your actual SQL Server instance
-    'DATABASE': 'LandAcquisitionActivityTracker',
-    'USERNAME': 'laat',
-    'PASSWORD': 'BUdaka123$%',
+    'SERVER': 'DELTA-PC\\SQLEXPRESS',
+    'DATABASE': 'WIS_DEV',
+    'USERNAME': 'wis',
+    'PASSWORD': 'Qazwsxedcrfv.2906',
 }

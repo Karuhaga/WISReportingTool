@@ -1,9 +1,10 @@
 <!-- Activity Request Details Modal -->
-<div class="modal fade" id="viewRequestModal" tabindex="-1" aria-labelledby="viewRequestModalLabel" aria-hidden="true">
+<div class="modal fade" id="papIdentificationInfoModal" tabindex="-1" aria-labelledby="papIdentificationInfoModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header d-flex justify-content-between align-items-center">
-                <h5 class="modal-title mb-0" id="viewRequestModalLabel">Activity Request Details</h5>
+                <h5 class="modal-title mb-0" id="personalIdentificationInformationDocumentLabel">
+                    PERSONAL IDENTIFICATION INFORMATION DOCUMENT</h5>
 
                 <div class="d-flex">
                     <button type="button" class="btn btn-sm btn-outline-custom me-2" id="resetPageBtn" onclick="printPage()">
@@ -16,115 +17,279 @@
             </div>
 
             <div class="modal-body">
-                <table class="table table-sm table-bordered">
-                    <tbody>
-                        <tr>
-                            <th>Requester</th>
-                            <td id="viewRequester"></td>
+                <h6 class="modal-title mb-0" id="projectAffectedPersonInformationLabel">Project Affected Person Information</h6>
+                <div style="height: 5px;"></div>
+                    <div style="display: flex; align-items: flex-start; gap: 0;">
 
-                            <th>Last Modified</th>
-                            <td id="viewLastModified"></td>
-                        </tr>
-                        <tr>
-                            <th>Project Code</th>
-                            <td id="viewProjectCode"></td>
-                            <th>Approved As</th>
-                            <td id="viewApproveAs"></td>
-                        </tr>
-                        <tr>
-                            <th>Project Name</th>
-                            <td id="viewProjectName"></td>
-                        </tr>
-                    </tbody>
-                </table>
+                        <!-- LEFT TABLE -->
+                        <table class="table table-sm table-bordered"
+                               style="flex: 1; margin: 0; border-right: 0;">
 
-                <!-- Activity Overview -->
-                <div id="activityOverviewContainer">
-                    <h5>Activity Overview</h5>
+                            <tbody>
+                                <tr>
+                                    <th style="width: 40%;">Name:</th>
+                                    <td id="rptPapIdInfoName"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Plot Reference (UETCL):</th>
+                                    <td id="rptPapIdInfoPlotRef"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Project Affected Person Status:</th>
+                                    <td id="rptPapIdInfoProjectAffectedPersonStatus"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Residence Status:</th>
+                                    <td id="rptPapIdInfoResidenceStatus"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Sex:</th>
+                                    <td id="rptPapIdInfoSex"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Date of Birth:</th>
+                                    <td id="rptPapIdInfoDOB"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Village:</th>
+                                    <td id="rptPapIdInfoVillage"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Religion:</th>
+                                    <td id="rptPapIdInfoReligion"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Tribe:</th>
+                                    <td id="rptPapIdInfoTribe"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Occupation:</th>
+                                    <td id="rptPapIdInfoOccupation"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Marital Status:</th>
+                                    <td id="rptPapIdInfoMaritalStatus"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- RIGHT TABLE -->
+                        <table class="table table-sm table-bordered"
+                               style="width: 320px; margin: 0; border-left: 0;">
+
+                            <tbody>
+                                <tr>
+                                    <td class="text-center" style="width: 160px; height: 180px; padding: 0; vertical-align: middle;">
+                                        <img id="rptPapPhoto"
+                                             src=""
+                                             alt="Passport Photo"
+                                             style="width: 120px; height: 150px; object-fit: cover; border: 1px solid #ccc;">
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="align-middle">
+                                        <div style="text-align: center;">
+                                            <strong>Representative LCI Verification</strong>
+                                        </div>
+
+                                        <div style="height: 50px;"></div>
+
+                                        <div style="border-bottom: 1px dotted #000; width: 100%;"></div>
+
+                                        <div style="height: 10px;"></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                <div id="plotsAffectedByTheProjectContainer">
+                    <div style="height: 20px;"></div>
+                    <h6>Plots Affected by the Project</h6>
                     <table class="table table-sm table-bordered">
                         <tbody>
                             <tr>
-                                <th style="width: 20%">Subject</th>
-                                <td id="viewSubject"></td>
-                            </tr>
-                            <tr>
-                                <th>Objectives</th>
-                                <td id="viewObjectives"></td>
-                            </tr>
-                            <tr>
-                                <th>Scope</th>
-                                <td id="viewScope"></td>
-                            </tr>
-                            <tr>
-                                <th>Stakeholders</th>
-                                <td id="viewStakeholders"></td>
-                            </tr>
-                            <tr>
-                                <th>Deliverables</th>
-                                <td id="viewDeliverables"></td>
-                            </tr>
-                            <tr>
-                                <th>Assumptions</th>
-                                <td id="viewAssumptions"></td>
+                                <th>Total Affected Plots:</th>
+                                <td id="rptPapIdInfoTotalAffectedPlots"></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
-                <!-- Team Composition -->
-                <div id="teamCompositionContainer">
-                    <h5>Team Composition</h5>
-                    <table class="table table-sm table-bordered" style="table-layout: fixed; width: 100%;">
-                        <thead>
+            </div>
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <h5 class="modal-title mb-0" id="descriptionOfLandDocumentLabel">
+                    DESCRIPTION OF LAND DOCUMENT</h5>
+            </div>
+
+            <div class="modal-body">
+                <h6 class="modal-title mb-0" id="locationLabel">Location</h6>
+                <div style="height: 5px;"></div>
+                    <div style="display: flex; align-items: flex-start; gap: 0;">
+
+                        <table class="table table-sm table-bordered"
+                               style="flex: 1; margin: 0; border-right: 0;">
+
+                            <tbody>
+                                <tr>
+                                    <th>District:</th>
+                                    <td id="rptPapIdInfoLocationDistrict"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>County:</th>
+                                    <td id="rptPapIdInfoLocationCounty"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Sub-County:</th>
+                                    <td id="rptPapIdInfoLocationSubCounty"></td>
+                                </tr>
+
+                                <tr>
+                                    <th>Parish:</th>
+                                    <td id="rptPapIdInfoLocationParish"></td>
+                                </tr>
+
+                                <tr>
+                                    <th style="width: 40%;">Village:</th>
+                                    <td id="rptPapIdInfoLocationVillage"></td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                <div id="neighboursDetailsContainer">
+                    <div style="height: 20px;"></div>
+                    <h6>Neighbours Details</h6>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
                             <tr>
-                                <th style="width: 5%;">#</th>
-                                <th style="width: 50%;">Member</th>
-                                <th style="width: 45%;">Role</th>
+                                <td id="">N/A</td>
                             </tr>
-                        </thead>
-                        <tbody id="teamCompositionInputs2"></tbody>
+                        </tbody>
                     </table>
                 </div>
 
-                <!-- Activity BreakDown -->
-                <div id="activityBreakdownContainer">
-                    <h5>Activity Breakdown</h5>
-                    <table class="table table-sm table-bordered" style="table-layout: fixed; width: 100%;">
-                        <thead>
+                <div id="landDetailsContainer">
+                    <h6>Land Details</h6>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
                             <tr>
-                                <th class="text-end" style="width: 5%;">#</th>
-                                <th style="width: 25%;">Task</th>
-                                <th style="width: 20%;">Key Process</th>
-                                <th style="width: 15%;">Start Date</th>
-                                <th style="width: 15%;">End Date</th>
-                                <th style="width: 10%;">No. of Days</th>
+                                <td id="">N/A</td>
                             </tr>
-                        </thead>
-                        <tbody id="activityBreakdownInputs"></tbody>
+                        </tbody>
                     </table>
                 </div>
 
-                <!-- Attachments -->
-                <div id="attachmentsContainer">
-                    <h5>Attachments</h5>
-                    <table class="table table-sm table-bordered" style="table-layout: fixed; width: 100%;">
-                        <thead>
+                <div id="coordinatesContainer">
+                    <h6>Co-ordinates</h6>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
                             <tr>
-                                <th class="text-end" style="width: 5%;">#</th>
-                                <th style="width: 41%;">File</th>
-                                <th style="width: 42%;">Description</th>
-                                <th style="width: 12%;">Download</th>
+                                <td id="">N/A</td>
                             </tr>
-                        </thead>
-                        <tbody id="attachmentsInputs"></tbody>
+                        </tbody>
                     </table>
                 </div>
+            </div>
 
-                <!-- Workflow Visualization -->
-                <div id="workflowMapContainer">
-                    <h5>Approval Workflow</h5>
-                    <hr class="workflow-divider"> <!-- Horizontal Line -->
-                    <ul id="workflowMap" class="workflow-list"></ul>
+            <div class="modal-body">
+                <h6 class="modal-title mb-0" id=""></h6>
+                    <div style="display: flex; align-items: flex-start; gap: 0;">
+                        <p style="font-size: 14px; line-height: 25px; color: #3c4e63; margin: 0;">I <strong id="rptPapIdInfoSignOffDeclarationName"></strong> have reviewed the above information as stated in this Description of Land Document and in the Personal Identification Information Document and to the best of my knowledge it is true and correct.</p>
+                    </div>
+            </div>
+
+            <div class="modal-body">
+                <h6 class="modal-title mb-0" id=""></h6>
+                    <div style="display: flex; align-items: flex-start; gap: 0;">
+                        <p>Signed by the said Project Affected Person:</p>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 0;">
+
+                        <table class="table table-sm table-bordered"
+                               style="flex: 1; margin: 0; border-right: 0;">
+
+                            <tbody>
+                                <tr>
+                                    <th>Name:</th>
+                                    <th>Signature/Thumb mark:</th>
+                                    <th>Date:</th>
+                                </tr>
+                                    <td id="rptPapIdInfoSignOffName"></td>
+                                    <td id="rptPapIdInfoSignOffSignatureThumbMark">
+                                        <div style="height: 50px;"></div>
+                                        <div style="border-bottom: 1px dotted #000; width: 100%;"></div>
+                                        <div style="height: 10px;"></div>
+                                    </td>
+                                    <td id="rptPapIdInfoSignOffDate">
+                                        <div style="height: 50px;"></div>
+                                        <div style="border-bottom: 1px dotted #000; width: 100%;"></div>
+                                        <div style="height: 10px;"></div>
+                                    </td>
+                                <tr>
+
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+            </div>
+
+            <div class="modal-body">
+                <h6 class="modal-title mb-0" id=""></h6>
+                <div style="display: flex; align-items: flex-start; gap: 0;">
+                    <p>Certificate of Attesting Witness:</p>
+                </div>
+
+                <div style="display: flex; align-items: flex-start; gap: 0;">
+                    <p style="font-size: 14px; line-height: 25px; color: #3c4e63; margin: 0;">The said <strong id="rptPapIdInfoSignOffDeclaration2Name"></strong> signed or made his/her* thumb mark hereto in my presence and I certify that the above instrument was first read and explained to him/her* in a language he/she* understands until he/she* appeared to fully understand the same.</p>
+                </div>
+                <div style="height: 20px;"></div>
+
+                <div style="display: flex; align-items: flex-start; gap: 0;">
+                    <table class="table table-sm table-bordered"
+                           style="flex: 1; margin: 0; border-right: 0;">
+
+                        <tbody>
+                            <tr>
+                                <th>Name:</th>
+                                <th>Signature/Thumb mark:</th>
+                                <th>Date:</th>
+                            </tr>
+                                <td id="rptPapIdInfoSignOffWitnessName">
+                                    <div style="height: 50px;"></div>
+                                    <div style="border-bottom: 1px dotted #000; width: 100%;"></div>
+                                    <div style="height: 10px;"></div>
+                                </td>
+                                <td id="rptPapIdInfoSignOffWitnessSignatureThumbMark">
+                                    <div style="height: 50px;"></div>
+                                    <div style="border-bottom: 1px dotted #000; width: 100%;"></div>
+                                    <div style="height: 10px;"></div>
+                                </td>
+                                <td id="rptPapIdInfoSignOffWitnessDate">
+                                    <div style="height: 50px;"></div>
+                                    <div style="border-bottom: 1px dotted #000; width: 100%;"></div>
+                                    <div style="height: 10px;"></div>
+                                </td>
+                            <tr>
+
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
             <div class="modal-footer">
@@ -146,117 +311,6 @@
         overflow-wrap: anywhere;
     }
 
-    /* ---------- Workflow Container ---------- */
-    #workflowMapContainer {
-        padding-top: 25px;
-    }
-
-    .workflow-divider {
-        border: 0;
-        height: 0.4px;
-        background: #dfdfe0;
-        margin-bottom: 10px;
-    }
-
-    .workflow-item {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        margin-bottom: 30px;
-        position: relative;
-    }
-
-    /* Left and right text columns */
-    .workflow-text {
-        flex: 1;
-        max-width: 300px;
-        text-align: center;
-        word-wrap: break-word;
-        word-break: break-word;
-    }
-
-    .text-right {
-        text-align: right;
-        padding-right: 20px;
-    }
-
-    .text-left {
-        text-align: left;
-        padding-left: 20px;
-    }
-
-    /* Central column containing icons and arrows */
-    .workflow-center {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 80px;
-        position: relative;
-    }
-
-    /* Circular step icons */
-    .workflow-step {
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 20px;
-        color: white;
-        font-weight: bold;
-        text-align: center;
-        z-index: 2;
-        position: relative;
-    }
-
-    /* Status colors */
-    .workflow-step.approved {
-        background-color: #28a745; /* Green */
-    }
-
-    .workflow-step.submitted {
-        background-color: #28a745; /* Green */
-    }
-
-    .workflow-step.pending {
-        background-color: #74787d;
-    }
-
-    .workflow-step.rejected {
-        background-color: #dc3545; /* Red */
-    }
-
-    /* Vertical arrows between steps */
-    .workflow-arrow {
-        width: 4px;
-        background-color: #007bff;
-        position: absolute;
-        top: 70px;
-        height: 30px;
-        transform: translateY(5px);
-    }
-
-    /* Create arrow pointer at the bottom */
-    .workflow-arrow:after {
-        content: '';
-        position: absolute;
-        bottom: -8px;
-        left: 50%;
-        margin-left: -6px;
-        width: 0;
-        height: 0;
-        border-left: 6px solid transparent;
-        border-right: 6px solid transparent;
-        border-top: 8px solid #007bff;
-    }
-
-    /* Fix for last item (no arrow) */
-    .workflow-item:last-child .workflow-arrow {
-        display: none;
-    }
 
     /* Section Headers */
     .modal-body h5 {
@@ -328,224 +382,6 @@
 </style>
 
 <script>
-    function loadActivityRequestApprovalWorkflow(activityRequestId) {
-        $.get("/get-activity-request-approval-workflow", { activity_Request_ID: activityRequestId, workflow_ID: workFlowId })
-        .done(function(response) {
-            // ======== 1. Populate Activity Overview ========
-            const overview = response.saved_activity_request_details_2 || {};
-
-            $("#viewRequester").text(overview.requester);
-            $("#viewSubject").text(overview.subject);
-            $("#viewObjectives").text(overview.objectives);
-            $("#viewScope").text(overview.scope);
-            $("#viewStakeholders").text(overview.stakeholders);
-            $("#viewDeliverables").text(overview.deliverables);
-            $("#viewAssumptions").text(overview.assumptions);
-
-            // ======== 2. Populate Workflow Visualization ========
-            $("#workflowMap").empty();
-
-            response.workflow_steps.forEach((step, index) => {
-                let className = step.status === "Approved" ? "approved" :
-                                step.status === "Submitted" ? "submitted" :
-                                step.status === "Rejected" ? "rejected" : "pending";
-
-                let iconClass = step.status === "Approved" ? "fa-check-circle" :
-                                step.status === "Submitted" ? "fa-check-circle" :
-                                step.status === "Rejected" ? "fa-times-circle" : "fa-clock";
-
-                let leftText = index % 2 === 0 ?
-                    `<div class="workflow-text text-right">
-                        <strong style="text-decoration: underline;">${step.name}</strong><br>
-                        <strong>Role:</strong> <small>${step.role}</small><br>
-                        <strong>Status:</strong> <small>${step.status}</small><br>
-                        <strong>Approver:</strong> <small>${step.approver || 'N/A'}</small><br>
-                        <strong>Date:</strong> <small>${step.date || 'N/A'}</small><br>
-                        <strong>Comment:</strong> <small>${step.comment || ' '}</small>
-                    </div>`
-                : `<div class="workflow-text"></div>`;
-
-                let rightText = index % 2 !== 0 ?
-                    `<div class="workflow-text text-left">
-                        <strong style="text-decoration: underline;">${step.name}</strong><br>
-                        <strong>Role:</strong> <small>${step.role}</small><br>
-                        <strong>Status:</Strong> <small>${step.status}</small><br>
-                        <strong>Approver:</strong> <small>${step.approver || 'N/A'}</small><br>
-                        <strong>Date:</strong> <small>${step.date || 'N/A'}</small><br>
-                        <strong>Comment:</strong> <small>${step.comment || ' '}</small>
-                    </div>`
-                : `<div class="workflow-text"></div>`;
-
-                let stepHTML = `
-                    <div class="workflow-item">
-                        ${leftText}
-                        <div class="workflow-center">
-                            <div class="workflow-step ${className}">
-                                <i class="fa ${iconClass}"></i>
-                            </div>
-                            ${index < response.workflow_steps.length - 1 ? '<div class="workflow-arrow"></div>' : ''}
-                        </div>
-                        ${rightText}
-                    </div>
-                `;
-
-                $("#workflowMap").append(stepHTML);
-            });
-
-            // ======== 3. Populate Team Composition ========
-            const $teamBody = $("#teamCompositionInputs2");
-            $teamBody.empty();
-
-            if (response.team && response.team.length > 0) {
-                response.team.forEach((member, index) => {
-                    const newRow = $(`
-                        <tr>
-                            <td class="text-end">${index + 1}</td>
-                            <td>${member.member_name}</td>
-                            <td>${member.member_role}</td>
-                        </tr>
-                    `);
-
-                    $teamBody.append(newRow);
-                });
-            } else {
-                showFlashMessage("No team members found for this request.", "warning");
-            }
-
-            // ======== 4. Populate Tasks ========
-            const $taskBody = $("#activityBreakdownInputs");
-            $taskBody.empty();
-
-            if (response.tasks && response.tasks.length > 0) {
-                response.tasks.forEach((task, index) => {
-                    // Calculate days for this row
-                    const diffDays = daysBetween(task.start_date, task.end_date);
-
-                    const newRow = $(`
-                        <tr>
-                            <td class="text-end">${index + 1}</td>
-                            <td>${task.task}</td>
-                            <td>${task.process_name}</td>
-                            <td class="start-date">${task.start_date}</td>
-                            <td class="end-date">${task.end_date}</td>
-                            <td class="text-center days-between">${diffDays}</td>
-                        </tr>
-                    `);
-                    $taskBody.append(newRow);
-                });
-
-                //Calculate total across all rows after they’re rendered
-                calculateTotalDays();
-
-            } else {
-                showFlashMessage("No tasks found for this request.", "warning");
-            }
-
-            // ======== 5. Populate Attachments ========
-            const $attachmentBody = $("#attachmentsInputs");
-            $attachmentBody.empty();
-
-            if (response.attachments && response.attachments.length > 0) {
-                response.attachments.forEach((attachment, index) => {
-
-                    const newRow = $(`
-                        <tr>
-                            <td class="text-end">${index + 1}</td>
-                            <td class="wrap-text">${attachment.file}</td>
-                            <td class="wrap-text">${attachment.description}</td>
-                            <td class="text-center">
-                                <button type="button" class="btn btn-sm btn-secondary download-btn" data-filename="${attachment.file}">
-                                    <i class="fa fa-download"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    `);
-                    $attachmentBody.append(newRow);
-                });
-            } else {
-                showFlashMessage("No attachment(s) found for this request.", "warning");
-            }
-        })
-        .fail(function(error) {
-            console.error("Error loading workflow:", error);
-        });
-    }
-
-    function daysBetween(start, end) {
-        const s = new Date(start).setHours(0, 0, 0, 0);
-        const e = new Date(end).setHours(0, 0, 0, 0);
-        return ((e - s) / (1000 * 60 * 60 * 24)) + 1; // inclusive
-    }
-
-    function calculateTotalDays() {
-        let earliest = null;
-        let latest = null;
-
-        // Use your table ID (#activityBreakdownInputs)
-        $("#activityBreakdownInputs tr").each(function() {
-            const startText = $(this).find(".start-date").text().trim();
-            const endText = $(this).find(".end-date").text().trim();
-
-            if (startText && endText) {
-                const start = new Date(startText);
-                const end = new Date(endText);
-
-                if (!earliest || start < earliest) earliest = start;
-                if (!latest || end > latest) latest = end;
-            }
-        });
-
-        // Remove any existing total row to avoid duplicates
-        $("#activityBreakdownInputs tr.total-row").remove();
-
-        // Append the new total row
-        if (earliest && latest) {
-            const diff = daysBetween(earliest, latest);
-            const totalRow = $(`
-                <tr class="fw-bold">
-                    <td></td>
-                    <td colspan="4" class="text-end">Total No. of Days (All Tasks):</td>
-                    <td class="text-center total-days">${diff >= 0 ? diff : 0}</td>
-                </tr>
-            `);
-            $("#activityBreakdownInputs").append(totalRow);
-        } else {
-            const totalRow = $(`
-                <tr class="fw-bold">
-                    <td></td>
-                    <td colspan="4" class="text-end">Total No. of Days (All Tasks):</td>
-                    <td class="text-center total-days">0</td>
-                </tr>
-            `);
-            $("#activityBreakdownInputs").append(totalRow);
-        }
-    }
-
-    // Handler for download button
-    $(document).off("click", ".download-btn").on("click", ".download-btn", function() {
-        const fileName = $(this).data("filename");
-
-        if (!fileName) {
-            showFlashMessage("File not available for download.", "warning");
-            return;
-        }
-
-        const fileUrl = `/download/${encodeURIComponent(fileName)}`;
-        const ext = fileName.split('.').pop().toLowerCase();
-
-        if (["pdf", "png", "jpg", "jpeg"].includes(ext)) {
-            // Open inline for viewable files
-            window.open(fileUrl, "_blank");
-        } else {
-            // Force download for other types
-            const a = document.createElement("a");
-            a.href = fileUrl;
-            a.download = fileName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        }
-    });
 
     function printPage() {
         const modal = document.querySelector('#viewRequestModal .modal-content');
@@ -619,87 +455,6 @@
                         word-wrap: break-word !important;
                         word-break: break-word !important;
                         overflow-wrap: anywhere !important;
-                    }
-
-                    /* ===== WORKFLOW PRINT STYLES ===== */
-                    #workflowMapContainer {
-                        page-break-inside: avoid;
-                        margin-top: 30px;
-                    }
-
-                    .workflow-item {
-                        display: grid;
-                        grid-template-columns: 1fr 100px 1fr;
-                        align-items: center;
-                        justify-content: center;
-                        text-align: center;
-                        margin-bottom: 40px;
-                        position: relative;
-                    }
-
-                    .workflow-text {
-                        font-size: 13px;
-                        line-height: 1.4;
-                        padding: 0 10px;
-                        word-wrap: break-word;
-                    }
-
-                    .workflow-center {
-                        display: flex;
-                        flex-direction: column;
-                        align-items: center;
-                        justify-content: center;
-                        position: relative;
-                    }
-
-                    .workflow-step {
-                        width: 55px;
-                        height: 55px;
-                        border-radius: 50%;
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                        font-size: 20px;
-                        color: white !important;
-                        font-weight: bold;
-                        text-align: center;
-                        z-index: 2;
-                        position: relative;
-                        box-shadow: 0 0 4px rgba(0,0,0,0.2);
-                        -webkit-print-color-adjust: exact !important;
-                        print-color-adjust: exact !important;
-                    }
-
-                    .workflow-step.approved { background-color: #28a745 !important; }
-                    .workflow-step.submitted { background-color: #28a745 !important; }
-                    .workflow-step.pending { background-color: #74787d !important; }
-                    .workflow-step.rejected { background-color: #dc3545 !important; }
-
-                    .workflow-arrow {
-                        width: 4px;
-                        background-color: #007bff !important;
-                        position: absolute;
-                        top: 65px;
-                        height: 35px;
-                    }
-
-                    .workflow-arrow:after {
-                        content: '';
-                        position: absolute;
-                        bottom: -8px;
-                        left: 50%;
-                        margin-left: -6px;
-                        border-left: 6px solid transparent;
-                        border-right: 6px solid transparent;
-                        border-top: 8px solid #007bff !important;
-                    }
-
-                    .workflow-item:last-child .workflow-arrow { display: none; }
-
-                    hr.workflow-divider {
-                        border: 0;
-                        height: 1px;
-                        background: #ccc;
                     }
 
                     @media print {

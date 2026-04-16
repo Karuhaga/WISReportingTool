@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField
 from wtforms.validators import Length, EqualTo, Email, DataRequired, ValidationError
-from ActivityTracker.models import User
+from WisReporting.models import User
 
 
 class LoginForm(FlaskForm):
